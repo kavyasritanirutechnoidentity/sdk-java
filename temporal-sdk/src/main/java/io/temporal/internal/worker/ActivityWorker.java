@@ -114,7 +114,8 @@ final class ActivityWorker implements SuspendableWorker {
               pollerOptions,
               slotSupplier.maximumSlots().orElse(Integer.MAX_VALUE),
               options.isUsingVirtualThreads(),
-              options.getLoggerMdc());
+              options.getLoggerMdc(),
+              new BlockCallerPolicy());
 
       boolean useAsyncPoller =
           pollerOptions.getPollerBehavior() instanceof PollerBehaviorAutoscaling;
